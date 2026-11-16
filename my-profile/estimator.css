@@ -1,0 +1,62 @@
+.greet-message[hidden],
+.estimate-message[hidden] {
+  display: none;
+}
+
+.estimator-section {
+  background: #fbfaff;
+}
+
+.estimator-content {
+  max-width: 760px;
+}
+
+.estimator-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 28px;
+  margin-top: 34px;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 12px 30px #49388c0c;
+}
+
+.estimator-rate {
+  margin: 0;
+  color: var(--purple);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.estimator-rate span {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.estimate-message {
+  flex-basis: 100%;
+  margin: 0;
+  color: #565b70;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .nav-links {
+    gap: 8px;
+  }
+
+  .nav-links a {
+    font-size: 10px;
+  }
+
+  .estimator-card {
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
+  }
+}
