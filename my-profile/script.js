@@ -1,39 +1,53 @@
+const welcomeMessage = document.getElementById('welcomeMessage');
+const welcomeForm = document.getElementById('welcomeForm');
+const visitorNameInput = document.getElementById('visitorName');
+const estimateResult = document.getElementById('estimateResult');
+const estimatorSection = document.getElementById('estimator');
 const greetButton = document.getElementById('greetButton');
 const greetMessage = document.getElementById('greetMessage');
-const estimateButton = document.getElementById('estimateButton');
-const estimateMessage = document.getElementById('estimateMessage');
 
-greetButton.addEventListener('click', () => {
-    const visitorName = prompt('กรุณากรอกชื่อของคุณ');
+const visitorName = prompt('กรุณากรอกชื่อของคุณ');
+const displayName = visitorName && visitorName.trim()
+  ? visitorName.trim()
+  : 'ผู้เยี่ยมชม';
 
-    if (visitorName === null) {
-        return;
-    }
+visitorNameInput.value = visitorName && visitorName.trim()
+  ? visitorName.trim()
+  : '';
 
-    const trimmedName = visitorName.trim();
-    greetMessage.textContent = trimmedName
-        ? `ยินดีต้อนรับคุณ ${trimmedName} เข้าสู่เว็บไซต์ Portfolio ของฉัน`
-        : 'กรุณากรอกชื่อเพื่อรับข้อความต้อนรับ';
-    greetMessage.hidden = false;
+welcomeMessage.textContent =
+  `ยินดีต้อนรับคุณ ${displayName} เข้าสู่เว็บไซต์ Portfolio ของฉัน`;
+
+welcomeForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const enteredName = visitorNameInput.value.trim();
+
+  if (!enteredName) {
+    visitorNameInput.focus();
+    return;
+  }
+
+  welcomeMessage.textContent =
+    `ยินดีต้อนรับคุณ ${enteredName} เข้าสู่เว็บไซต์ Portfolio ของฉัน`;
 });
 
-estimateButton.addEventListener('click', () => {
-    const pageCountInput = prompt('กรุณาระบุจำนวนหน้าที่ต้องการ');
+const requestedPages = Number(
+  prompt('ต้องการให้พัฒนาเว็บไซต์กี่หน้า?', '1')
+);
 
-    if (pageCountInput === null) {
-        return;
-    }
+if (Number.isInteger(requestedPages) && requestedPages > 0) {
+  const totalCost = requestedPages * 500;
+  estimateResult.textContent =
+    `จำนวน ${requestedPages} หน้า · ค่าบริการรวม ${totalCost.toLocaleString('th-TH')} บาท`;
+} else {
+  estimateResult.textContent =
+    'กรุณาระบุจำนวนหน้าเป็นจำนวนเต็มตั้งแต่ 1 หน้าขึ้นไป เพื่อคำนวณค่าบริการ';
+}
 
-    const pageCount = Number(pageCountInput);
-    if (!Number.isInteger(pageCount) || pageCount <= 0) {
-        estimateMessage.textContent = 'กรุณากรอกจำนวนหน้าเป็นจำนวนเต็มตั้งแต่ 1 หน้าขึ้นไป';
-        estimateMessage.hidden = false;
-        return;
-    }
+estimatorSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-    const totalCost = pageCount * 500;
-    const formattedPageCount = new Intl.NumberFormat('th-TH').format(pageCount);
-    const formattedTotalCost = new Intl.NumberFormat('th-TH').format(totalCost);
-    estimateMessage.textContent = `จำนวน ${formattedPageCount} หน้า · ค่าบริการรวม ${formattedTotalCost} บาท`;
-    estimateMessage.hidden = false;
+greetButton.addEventListener('click', () => {
+  const enteredName = visitorNameInput.value.trim() || displayName;
+  greetMessage.textContent = `ยินดีต้อนรับคุณ ${enteredName}!`;
+  greetMessage.hidden = false;
 });
