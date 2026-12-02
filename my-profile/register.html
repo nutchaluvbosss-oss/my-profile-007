@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="สมัครสมาชิกเว็บไซต์ Portfolio ของ Nutcha">
+  <title>สมัครสมาชิก | My Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Mitr:wght@300;400;500&family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="register.css">
+  <script src="register.js" defer></script>
+</head>
+<body class="register-page">
+  <header class="site-header">
+    <nav class="nav container" aria-label="เมนูหลัก">
+      <a class="brand" href="index.html#home">
+        Nutcha<span class="brand-dot">.</span><span class="brand-heart" aria-hidden="true">♡</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html#about">เกี่ยวกับฉัน</a></li>
+        <li><a href="index.html#skills">ทักษะ</a></li>
+        <li><a href="index.html#projects">ผลงาน</a></li>
+        <li><a href="index.html#estimator">ประเมินราคา</a></li>
+        <li><a href="register.html" aria-current="page">สมัครสมาชิก</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="สลับโหมดมืด/สว่าง" title="สลับโหมดมืด/สว่าง">
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
+        </button>
+        <a class="nav-contact" href="index.html#contact">ติดต่อฉัน <span class="arrow-icon" aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="register-main container">
+    <section class="register-intro" aria-labelledby="register-title">
+      <p class="register-eyebrow">WELCOME TO MY PORTFOLIO ✿</p>
+      <h1 id="register-title">สมัครสมาชิก<span aria-hidden="true"> ✨</span></h1>
+      <p>กรอกข้อมูลด้านล่างเพื่อเข้าร่วมเป็นส่วนหนึ่งของพื้นที่เล็ก ๆ แห่งนี้</p>
+    </section>
+
+    <section class="register-card" aria-label="แบบฟอร์มสมัครสมาชิก">
+      <div class="register-card-heading">
+        <span class="register-card-icon" aria-hidden="true">💌</span>
+        <div>
+          <h2>ข้อมูลของคุณ</h2>
+          <p>ช่องที่มีเครื่องหมาย <span class="required-mark">*</span> จำเป็นต้องกรอก</p>
+        </div>
+      </div>
+
+      <form id="registerForm">
+        <div class="register-fields">
+          <div class="register-field">
+            <label for="fullName">ชื่อ-นามสกุล <span class="required-mark">*</span></label>
+            <input class="register-input" id="fullName" name="fullName" type="text" placeholder="กรอกชื่อและนามสกุล" autocomplete="name" required>
+          </div>
+
+          <div class="register-field">
+            <label for="email">อีเมล <span class="required-mark">*</span></label>
+            <input class="register-input" id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+          </div>
+
+          <div class="register-field">
+            <label for="password">รหัสผ่าน <span class="required-mark">*</span></label>
+            <input class="register-input" id="password" name="password" type="password" placeholder="อย่างน้อย 8 ตัวอักษร" autocomplete="new-password" minlength="8" required>
+          </div>
+
+          <div class="register-field">
+            <label for="phone">เบอร์โทรศัพท์ <span class="required-mark">*</span></label>
+            <input class="register-input" id="phone" name="phone" type="tel" placeholder="เช่น 0812345678" autocomplete="tel" inputmode="tel" required>
+          </div>
+
+          <div class="register-field">
+            <label for="birthDate">วันเดือนปีเกิด <span class="required-mark">*</span></label>
+            <input class="register-input" id="birthDate" name="birthDate" type="date" autocomplete="bday" required>
+          </div>
+
+          <div class="register-field">
+            <label for="education">ระดับการศึกษา <span class="required-mark">*</span></label>
+            <select class="register-input" id="education" name="education" required>
+              <option value="" selected disabled>เลือกระดับการศึกษา</option>
+              <option value="มัธยมศึกษา">มัธยมศึกษา</option>
+              <option value="อนุปริญญา">อนุปริญญา / ปวส.</option>
+              <option value="ปริญญาตรี">ปริญญาตรี</option>
+              <option value="ปริญญาโท">ปริญญาโท</option>
+              <option value="ปริญญาเอก">ปริญญาเอก</option>
+              <option value="อื่นๆ">อื่น ๆ</option>
+            </select>
+          </div>
+
+          <fieldset class="register-choice-group">
+            <legend>เพศ <span class="required-mark">*</span></legend>
+            <div class="register-choice-list">
+              <label class="register-choice"><input type="radio" name="gender" value="หญิง" required> หญิง</label>
+              <label class="register-choice"><input type="radio" name="gender" value="ชาย"> ชาย</label>
+              <label class="register-choice"><input type="radio" name="gender" value="ไม่ระบุ"> ไม่ประสงค์ระบุ</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="register-choice-group">
+            <legend>งานอดิเรก <span class="register-optional">(เลือกได้มากกว่า 1 ข้อ)</span></legend>
+            <div class="register-choice-list">
+              <label class="register-choice"><input type="checkbox" name="hobbies" value="อ่านหนังสือ"> อ่านหนังสือ</label>
+              <label class="register-choice"><input type="checkbox" name="hobbies" value="ฟังเพลง"> ฟังเพลง</label>
+              <label class="register-choice"><input type="checkbox" name="hobbies" value="ถ่ายภาพ"> ถ่ายภาพ</label>
+              <label class="register-choice"><input type="checkbox" name="hobbies" value="เขียนโปรแกรม"> เขียนโปรแกรม</label>
+              <label class="register-choice"><input type="checkbox" name="hobbies" value="ท่องเที่ยว"> ท่องเที่ยว</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <p class="register-privacy">🔒 แบบฟอร์มนี้เป็นตัวอย่าง ข้อมูลจะยังไม่ถูกส่งหรือจัดเก็บ เนื่องจากเว็บไซต์ยังไม่ได้เชื่อมต่อระบบสมัครสมาชิก</p>
+        <div class="register-actions">
+          <button class="register-submit" type="submit">สมัครสมาชิก <span aria-hidden="true">♡</span></button>
+          <button class="register-reset" type="reset">ล้างข้อมูล</button>
+        </div>
+        <p class="register-status" id="registerStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand cute-brand-footer" href="index.html#home">
+        Nutcha<span class="brand-dot">.</span><span class="brand-heart" aria-hidden="true">♡</span>
+      </a>
+      <p>ออกแบบและสร้างด้วยความตั้งใจ <span class="heart-pulse">♥</span> · 2026</p>
+      <a class="cute-back-top" href="index.html#home">กลับสู่หน้าหลัก ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

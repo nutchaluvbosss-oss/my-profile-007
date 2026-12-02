@@ -1689,10 +1689,20 @@ button, input, textarea {
   }
   
   .profile-photo {
-    width: 210px;
-    height: 250px;
+    width: 165px;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
   }
   
+  .portrait-wrap {
+    min-height: 360px;
+  }
+
+  .portrait-note {
+    bottom: -12px;
+  }
+
   .portrait-halo {
     width: 260px;
     height: 260px;

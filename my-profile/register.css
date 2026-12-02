@@ -1,0 +1,264 @@
+.register-main {
+  padding-block: 54px 84px;
+}
+
+.register-intro {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.register-eyebrow {
+  margin: 0 0 8px;
+  color: var(--purple);
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.register-intro h1 {
+  margin: 0;
+  font-size: clamp(30px, 5vw, 42px);
+  line-height: 1.35;
+}
+
+.register-intro h1 span {
+  color: var(--pink);
+}
+
+.register-intro > p:last-child {
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+
+.register-card {
+  width: min(760px, 100%);
+  margin-inline: auto;
+  padding: 34px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+
+.register-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.register-card-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--pink-light);
+  font-size: 23px;
+}
+
+.register-card-heading h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.register-card-heading p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.required-mark {
+  color: #e85d91;
+}
+
+.register-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 18px;
+}
+
+.register-field label,
+.register-choice-group legend {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.register-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+  background: var(--bg-page);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.register-input::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.register-input:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px var(--purple-light);
+}
+
+.register-choice-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.register-choice-group legend {
+  padding: 0;
+}
+
+.register-optional {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.register-choice-list {
+  display: flex;
+  min-height: 48px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
+.register-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-light);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.register-choice input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--purple);
+}
+
+.register-privacy {
+  margin: 24px 0 18px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.register-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.register-submit,
+.register-reset {
+  min-height: 48px;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.register-submit {
+  flex: 1;
+  border: 0;
+  background: linear-gradient(135deg, var(--purple), #9978ff);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.register-reset {
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+  color: var(--ink-light);
+}
+
+.register-submit:hover,
+.register-reset:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.register-status {
+  margin: 14px 0 0;
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.register-status:empty {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .register-card {
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .nav {
+    height: auto;
+    min-height: 72px;
+    flex-wrap: wrap;
+    row-gap: 4px;
+    padding-block: 10px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 8px;
+  }
+
+  .nav-links a {
+    padding: 4px 8px;
+  }
+
+  .register-main {
+    padding-block: 38px 56px;
+  }
+
+  .register-card {
+    padding: 22px 18px;
+  }
+
+  .register-fields {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .register-actions {
+    flex-direction: column;
+  }
+
+  .register-reset {
+    width: 100%;
+  }
+}
